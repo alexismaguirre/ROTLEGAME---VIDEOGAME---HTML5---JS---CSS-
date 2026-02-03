@@ -1,0 +1,501 @@
+body {
+  font-family: "Courier New", Courier, monospace;
+  zoom: 1.35;
+}
+
+footer {
+  text-align: center;
+  color: black;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+
+#contact-link {
+ color: #03a1fc;
+}
+
+
+#game-container {
+  position: relative;
+  margin: 50px auto;
+  width: 400px;
+  text-align: center;
+  border: 2px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 25px;
+}
+
+
+/*Carrucel*/
+
+.carousel-slide {
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.slick-prev,
+.slick-next {
+  position: absolute;
+  top: 60%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border-radius: 50%;
+  border: transparent;
+  cursor: pointer;
+  outline: none;
+  text-indent: -9999px;
+  /* Mueve el texto fuera de la pantalla */
+}
+
+.slick-prev {
+  left: -30px;
+}
+
+.slick-next {
+  right: -30px;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  content: "";
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-left: 2px solid black;
+  border-bottom: 2px solid black;
+}
+
+.slick-prev:before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.slick-next:before {
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+
+.slick-dots {
+
+  bottom: 10px;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.slick-dots li {
+  margin: 0 5px;
+  text-align: center;
+}
+
+.slick-dots li button {
+  position: relative;
+  bottom: 0;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  line-height: 1;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  padding: 5px;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+}
+
+
+.slick-dots li.slick-active button {
+  background-color: #000;
+  color: #fff;
+}
+
+.carousel-caption {
+  /*background-color: rgba(0, 0, 0, 0.7);*/
+  padding: 10px;
+  color: black;
+}
+
+.carousel-caption h3 {
+  margin: 0;
+}
+
+.carousel-caption p {
+  margin: 5px 0 0;
+}
+
+
+
+/*//////////////////////////////////////////////////*/
+
+
+
+.light-mode-image {
+  filter: invert(100%);
+}
+
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-family: "Arial", sans-serif;
+}
+
+#language-container {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+#help {
+  content:
+    "1. El objetivo del juego es resolver códigos encriptados." "2. En cada nivel, se te presentará un nuevo código que deberás descifrar antes de pasar al siguiente."
+
+    "3. Para descifrar el código, deberás aplicar una rotación a las letras del mensaje."
+    "4. La rotación implica desplazar cada letra hacia la derecha en función del numero de la moneda, esta puede variar de un código a otro (Ten encuenta que la letra ñ está excluida). Por ejemplo. si tenemos la  el codigo: Y la rotación que indica la moneda es 2: Debemos correr cada una de las letras a la derecha 2 espacios: Area"
+    "5. La rotación necesaria puede variar de un código a otro."
+
+    "6. La moneda indica el numero de rotación de las letras. En el modo dificil la moneda aparece con un singo ? y haciendo click sobre ella se revela el codigo. (Ten encuenta que la pista te descontara una medalla)"
+    "7. Ten encuenta que la pista y los intentos fallidos te descontaran medallas."
+    "8. Una vez que hayas completado un nivel, podrás avanzar al siguiente haciendo clic en el botón correspondiente.";
+
+  margin-top: 15px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  position: absolute;
+  top: 0;
+  right: 10px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  /* Ajusta el ancho según tus necesidades */
+  font-size: 10px;
+}
+
+#help :hover {
+  background-color: #45a049;
+}
+
+#help-reload {
+  margin-top: 15px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  position: absolute;
+  top: 0;
+  right: 10px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  /* Ajusta el ancho según tus necesidades */
+  font-size: 10px;
+
+}
+
+#help-reload :hover {
+  background-color: #45a049;
+}
+
+#level-title {
+  font-size: 18px;
+  margin-top: 0;
+}
+
+#chronometer {
+  margin-top: 10px;
+}
+
+#code-label {
+  margin-top: 10px;
+}
+
+#code {
+  font-size: 36px;
+  margin: 10px 0;
+  background-color: #f2f2f2;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+}
+
+#guess-input {
+  height: 45px;
+  width: 391px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 36px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 10px 0;
+  background-color: #f2f2f2;
+  padding: 5px;
+  border: none;
+  color: transparent;
+  text-shadow: 0 0 0 black;
+  outline: none;
+}
+
+#difficulty-container button {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 130px;
+  /* Ajusta el ancho según tus necesidades */
+  font-size: 16px;
+}
+
+#difficulty-container button:hover {
+  background-color: #45a049;
+}
+
+#submit-btn {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-lvl {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-l:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-sherescreen {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-sherescreen:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-downloadscreen {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-downloadscreen:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-back-egg {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-back-egg:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-back-egg-roleplay {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-back-egg-roleplay:hover {
+  background-color: #45a049;
+}
+
+#submit-btn-reload {
+  border-radius: 2px;
+  margin-top: 10px;
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#submit-btn-reload:hover {
+  background-color: #45a049;
+}
+
+#result {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+#hint-button {
+  margin-top: 10px;
+  width: 40px;
+  height: 40px;
+  background-color: #b87333;
+  border-radius: 50%;
+  font-weight: bold;
+  color: white;
+}
+
+#achievement-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+#history {
+  font-family: 'MedievalSharp', cursive;
+}
+
+
+
+
+#medal-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.medal {
+  width: 60px;
+  height: 60px;
+  margin: 0 10px;
+  background-image: url('img/medal_none.png');
+  border-radius: 50%;
+  transition: background-color 0.5s;
+}
+
+.medal.filled {
+  background-image: url('img/medal.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.confetti {
+  /* Estilos generales del confeti */
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Estilos para teléfono */
+@media (max-width: 1000px) {
+  body {
+    zoom: 2.0;
+    touch-action: pan-x pan-y;
+    overflow: auto;
+  }
+  .confetti {
+    /* Ajuste de posición para pantallas más pequeñas */
+    position: absolute;
+    top: 100px;
+  }
+}
+
+/* Estilos para el modo oscuro */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1c1c1c;
+    color: #ffffff;
+  }
+
+  h1 {
+    color: #ffffff;
+  }
+
+  footer {
+    color: #ffffff;
+  }
+
+  /* Agrega estilos adicionales para elementos específicos en modo oscuro */
+  #game-container {
+    background-color: #1c1c1c;
+    border-color: #666666;
+    color: #ffffff;
+  }
+
+  .dark-mode {
+    color: #ffffff;
+    /* Color del texto en modo oscuro */
+    /* Otros estilos específicos para el modo oscuro */
+  }
+
+  #guess-input {
+    color: #ffffff;
+    /* Establece el color del texto del input en blanco */
+    background-color: #666666;
+    /* Establece el color de fondo en gris oscuro */
+    padding: 5px;
+    /* Añade un espacio de 5 píxeles alrededor del contenido del elemento */
+    border: none;
+    /* Elimina el borde del elemento */
+    caret-color: transparent;
+    /* Oculta la barra de entrada intermitente */
+  }
+
+  #guess-input::placeholder {
+    color: #ffffff;
+    /* Establece el color del texto de indicación en blanco */
+  }
+
+  #code {
+    font-size: 36px;
+    margin: 10px 0;
+    color: #ffffff;
+    background-color: #666666;
+    font-family: "Courier New", Courier, monospace;
+    padding: 5px;
+  }
+
+}

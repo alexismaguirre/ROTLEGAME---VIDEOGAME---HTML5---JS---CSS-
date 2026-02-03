@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+      <!-- Google tag (gtag.js) -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-BB9NXH63YT"></script>
+      <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-BB9NXH63YT');
+      </script>
+  
+  <meta charset="UTF-8">
+  <title>Rotle Game</title>
+  <script type="text/javascript">
+    // Función para obtener el código de idioma del navegador
+    function getBrowserLanguage() {
+      var language = navigator.language || navigator.userLanguage;
+      return language.substring(0, 2); // Obtén los primeros dos caracteres (código de idioma)
+    }
+
+    // Función para redireccionar según el idioma
+    function redirectByLanguage() {
+      var language = getBrowserLanguage();
+
+      // Verifica el idioma y redirige según corresponda
+      if (language === 'es') { // Si el idioma es español
+        window.location.href = 'index-es.html'; // Reemplaza con tu enlace en español
+      } else if (language === 'en') { // Si el idioma es inglés
+        window.location.href = 'index-en.html'; // Reemplaza con tu enlace en inglés
+      } else { // Si el idioma no coincide con los anteriores
+        // Redirecciona al enlace predeterminado
+        window.location.href = 'index.html'; // Reemplaza con tu enlace predeterminado
+      }
+    }
+    
+    // Función para cargar la descripción y la imagen
+    function loadDescriptionAndImage() {
+      var language = getBrowserLanguage();
+      var description = '';
+
+      if (language === 'es') {
+        description = '¿Podrás ser lo suficientemente listo para descifrar los mensajes ocultos y resolver los enigmas? Demuestra tu destreza en el arte de la criptografía en Rotle Game.';
+      } else if (language === 'en') {
+        description = 'Will you be clever enough to decipher hidden messages and solve puzzles? Showcase your skills in the art of cryptography in Rotle Game.';
+      } else {
+        description = 'Default description for unsupported language.';
+      }
+
+      var metaTag = document.createElement('meta');
+      metaTag.setAttribute('property', 'og:description');
+      metaTag.setAttribute('content', description);
+      document.head.appendChild(metaTag);
+    }
+  </script>
+  <meta property="og:title" content="Rotle Game">
+  <meta property="og:image" content="img/logo.png">
+</head>
+<body onload="redirectByLanguage()">
+  <script>
+    loadDescriptionAndImage();
+  </script>
+</body>
+</html>

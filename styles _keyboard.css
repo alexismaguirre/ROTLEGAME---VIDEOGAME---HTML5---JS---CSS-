@@ -1,0 +1,43 @@
+.keyboard-container {
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 400px;
+    justify-content: center;
+}
+
+.keyboard-row {
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+#keyboard-button {
+    font-family: "Courier New", Courier, monospace;
+    cursor: pointer;
+    height: 50px;
+    font-size: 24px;
+    margin: 5px;
+}
+
+#submit-btn[data-value=""] {
+    margin-top: 5px;
+    margin: 5px;
+    height: 50px;
+    font-family: "Courier New", Courier, monospace;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+#submit-btn[data-value=""]:hover {
+    background-color: #45a049;
+}
+
+@media (max-width: 1000px) {
+    .keyboard-container {
+      display: none;
+    }
+}

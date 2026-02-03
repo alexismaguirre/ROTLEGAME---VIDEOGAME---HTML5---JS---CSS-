@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Teclado Worddle</title>
+    <style>
+        .keyboard-container {
+            font-family: "Courier New", Courier, monospace;
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 400px;
+            justify-content: center;
+        }
+
+        .keyboard-row {
+            font-family: "Courier New", Courier, monospace;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #keyboard-button {
+            font-family: "Courier New", Courier, monospace;
+            cursor: pointer;
+            height: 50px;
+            font-size: 24px;
+            margin: 5px;
+        }
+
+        #submit-btn[data-value=""] {
+            margin-top: 5px;
+            margin: 5px;
+            height: 50px;
+            font-family: "Courier New", Courier, monospace;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        #submit-btn[data-value=""]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+
+        function createKeyboard() {
+            var keyboardContainer = document.createElement("div");
+            keyboardContainer.className = "keyboard-container";
+
+            var keyboardRow1 = createKeyboardRow(["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"]);
+            var keyboardRow2 = createKeyboardRow(["A", "S", "D", "F", "G", "H", "J", "K", "L"]);
+            var keyboardRow3 = createKeyboardRow(["", "Z", "X", "C", "V", "B", "N", "M", "&#9003;"], "submit-btn");
+
+            keyboardContainer.appendChild(keyboardRow1);
+            keyboardContainer.appendChild(keyboardRow2);
+            keyboardContainer.appendChild(keyboardRow3);
+
+            var selectedLettersInput = document.createElement("input");
+            selectedLettersInput.type = "text";
+            selectedLettersInput.id = "selectedLetters";
+
+            document.body.appendChild(document.createElement("center")).appendChild(keyboardContainer);
+            document.body.appendChild(selectedLettersInput);
+
+            function createKeyboardRow(letters, submitBtnId) {
+                var row = document.createElement("div");
+                row.className = "keyboard-row";
+
+                for (var i = 0; i < letters.length; i++) {
+                    var button = document.createElement("button");
+                    button.id = "keyboard-button";
+                    button.innerHTML = letters[i];
+                    button.addEventListener("click", selectLetter);
+
+                    if (submitBtnId && i === 0) {
+                        button.id = submitBtnId;
+                        button.setAttribute("data-value", "");
+                    } else {
+                        button.setAttribute("data-value", letters[i]);
+                    }
+
+                    row.appendChild(button);
+                }
+
+                return row;
+            }
+
+            function selectLetter() {
+                var selectedLetters = document.getElementById("selectedLetters");
+                var value = this.getAttribute("data-value");
+
+                if (value === "borrar") {
+                    // Eliminar el último carácter del valor actual
+                    selectedLetters.value = selectedLetters.value.slice(0, -1);
+                } else if (value !== "") {
+                    // Agregar la letra del botón al valor actual
+                    selectedLetters.value += this.innerHTML;
+                }
+            }
+        }
+
+        // Llama a la función para crear el teclado
+        createKeyboard();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Palabra del Día</title>
+    <style>
+        #word-container {
+            margin-bottom: 20px;
+        }
+
+        #btn-generate {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        #countdown {
+            font-size: 16px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="word-container">
+        <h1>Palabra del Día</h1>
+        <p id="word"></p>
+        <p id="countdown"></p>
+    </div>
+    <button id="btn-generate">Palabra del Día</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Obtener la fecha actual
+            var today = new Date();
+            var currentDay = today.getDate();
+
+            // Generar una palabra del día consistente basada en la fecha actual
+            function generateWordOfDay() {
+                // Seed para el generador de números aleatorios basado en la fecha actual
+                var seed = currentDay * 2021; // Puedes ajustar el valor multiplicador si deseas diferentes palabras para diferentes años
+
+                // Generador de números aleatorios consistente basado en la fecha actual
+                function getRandomNumber() {
+                    var x = Math.sin(seed++) * 10000;
+                    return x - Math.floor(x);
+                }
+
+                // Array de palabras del día
+                var words = ["sol", "luna", "estrella", "playa", "montaña"];
+
+                // Obtener el índice de la palabra del día basado en el número aleatorio
+                var randomIndex = Math.floor(getRandomNumber() * words.length);
+
+                // Devolver la palabra del día
+                return words[randomIndex];
+            }
+
+            // Verificar si ya se generó la palabra del día hoy
+            var storedDay = localStorage.getItem('wordOfDay');
+            if (storedDay === currentDay.toString()) {
+                // Si ya se generó la palabra hoy, mostrarla y mostrar la cuenta regresiva
+                displayWord(storedWord());
+                startCountdown();
+                disableButton();
+            }
+
+            // Función para generar una nueva palabra del día
+            function generateNewWord() {
+                // Generar la palabra del día
+                var wordOfDay = generateWordOfDay();
+
+                // Mostrar la palabra en la página
+                displayWord(wordOfDay);
+
+                // Almacenar la palabra y el día en la memoria local
+                localStorage.setItem('wordOfDay', currentDay.toString());
+                localStorage.setItem('word', wordOfDay);
+
+                // Bloquear el botón y mostrar la cuenta regresiva
+                disableButton();
+                startCountdown();
+            }
+
+            // Función para mostrar la palabra en la página
+            function displayWord(word) {
+                var wordElement = document.getElementById('word');
+                wordElement.textContent = word;
+            }
+
+            // Función para deshabilitar el botón
+            function disableButton() {
+                var button = document.getElementById('btn-generate');
+                button.disabled = true;
+            }
+
+            // Función para obtener la palabra almacenada previamente
+            function storedWord() {
+                return localStorage.getItem('word');
+            }
+
+            // Función para iniciar la cuenta regresiva
+            function startCountdown() {
+                var countdownElement = document.getElementById('btn-generate');
+                var countdownInterval = setInterval(function () {
+                    // Obtener la fecha actual y la fecha del próximo día
+                    var now = new Date();
+                    var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+                    var timeUntilNextDay = tomorrow - now;
+                          // Si llega al próximo día, restablecer el botón y detener la cuenta regresiva
+      if (timeUntilNextDay <= 0) {
+        clearInterval(countdownInterval);
+        resetButton();
+      }
+
+      // Calcular los componentes de tiempo (horas, minutos, segundos)
+      var hours = Math.floor((timeUntilNextDay / (1000 * 60 * 60)) % 24);
+      var minutes = Math.floor((timeUntilNextDay / (1000 * 60)) % 60);
+      var seconds = Math.floor((timeUntilNextDay / 1000) % 60);
+
+      // Formatear la cuenta regresiva
+      var countdownText = 'Vuelve en: ';
+      countdownText += (hours < 10 ? '0' : '') + hours + ':';
+      countdownText += (minutes < 10 ? '0' : '') + minutes + ':';
+      countdownText += (seconds < 10 ? '0' : '') + seconds;
+
+      // Mostrar la cuenta regresiva en la página
+      countdownElement.textContent = countdownText;
+    }, 1000);
+  }
+
+  // Función para restablecer el botón y la cuenta regresiva
+  function resetButton() {
+    var button = document.getElementById('btn-generate');
+    button.disabled = false;
+    var countdownElement = document.getElementById('countdown');
+    countdownElement.textContent = '';
+  }
+
+  // Evento click para generar una nueva palabra
+  var button = document.getElementById('btn-generate');
+  button.addEventListener('click', generateNewWord);
+});
+</script>
+</body>
+</html>
